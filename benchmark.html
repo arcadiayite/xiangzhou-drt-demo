@@ -266,7 +266,6 @@ function bars(id,value,unit,empty){
 }
 bars('kmBars',m=>m.km,'km',true);bars('paxBars',m=>m.kmPerPax,'pax',false);
 const inv=runs.map(r=>Object.values(r.checks).reduce((a,b)=>a+b,0));
-$('verify').textContent='本次仿真检查：容量、上下客顺序、候车、绕行、承诺、重复分配共'+inv.reduce((a,b)=>a+b,0)+'次违规。评价按实际完成订单，不把仅接单计为完成。';
 const svg=$('map'),NS='http://www.w3.org/2000/svg',W=840,H=710;
 svg.setAttribute('viewBox','0 0 '+W+' '+H);
 let view={x:0,y:0,w:W,h:H},pan=null;const drawView=()=>svg.setAttribute('viewBox',[view.x,view.y,view.w,view.h].join(' '));
