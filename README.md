@@ -4,3 +4,5 @@
 - 地图数据 © OpenStreetMap contributors，ODbL 1.0（https://www.openstreetmap.org/copyright），2026-12-24 UTC公开数据快照，通过Overpass API取得。道路速度按道路等级设定，未标定实时拥堵或转向限制，站点为示例定位，不代表核准上下客点。原始公开网路经方向与可达性过滤，路线上下车约束用于模拟。
 - 场景依据：珠海市政府公开调研（https://www.zhuhai.gov.cn/zw/sczc/sh/wdhd/content/post_3931723.html）提及城轨珠海站、华发新城、前山、香洲公交总站等换乘节点。客流权重、订单、时刻及人数均为合成。
 - 图优化是候选集合上的组合匹配，非所有未来订单的全局最优。仿真结果并非真实运营收益预测。
+
+V2: 9 seats/vehicle. Added 6324 road geometries. Vehicle-specific colors; pickup and onboard destination markers.
