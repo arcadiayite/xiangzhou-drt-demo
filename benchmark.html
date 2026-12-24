@@ -2,15 +2,15 @@
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f4f6f3"><title>香洲动态公交｜调度效率仿真</title><style>
 :root{--tone:#163c42;--muted:#677a77;--paper:#fff;--bg:#f0f4f0;--line:#d8e2dd;--green:#166b60;--nearest:#a76828;--insert:#24758e;--graph:#0c8874;--red:#bc6546;--orange:#d49554}*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:"Microsoft YaHei","Noto Sans CJK SC","PingFang SC",sans-serif;color:var(--tone);font-size:14px}button,input,select{font:inherit}button{cursor:pointer}button:active{transform:translateY(1px)}button:focus-visible,input:focus-visible{outline:2px solid #1caaa0;outline-offset:3px}main{max-width:1590px;margin:auto;padding:24px 30px 20px}.mast{display:flex;justify-content:space-between;align-items:center;gap:20px;border-bottom:1px solid var(--line);padding-bottom:20px}.brand{display:flex;align-items:center;gap:12px}.mark{display:inline-grid;place-items:center;border-radius:10px;background:var(--green);color:#fff;width:43px;height:43px;font-size:22px}.mark svg{width:30px;height:30px}.eyebrow{font-size:12px;font-weight:700;letter-spacing:2px;color:var(--muted)}h1{margin:3px 0 0;font-size:clamp(27px,3.1vw,43px);letter-spacing:-1.6px;font-weight:800}nav{display:flex;gap:8px;align-items:center;white-space:nowrap}nav a{text-decoration:none;padding:9px 13px;color:var(--green);border:1px solid var(--line);border-radius:8px;font-weight:650}nav a:hover{background:#e2eee7}.context{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:17px 2px 15px}.sub{font-size:15px;color:var(--muted);margin:0}.chips{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}.chip{display:inline-flex;align-items:baseline;gap:4px;background:#e5eee8;padding:7px 10px;border-radius:7px;color:#48625e;font-size:12px;white-space:nowrap}.chip b{font-size:16px;color:var(--green);font-variant-numeric:tabular-nums}.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(390px,1fr);gap:14px;align-items:start}.card{border:1px solid var(--line);border-radius:13px;background:#fff;box-shadow:0 6px 18px #274d3d08;overflow:hidden}.cardtitle{padding:14px 17px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e3ebe7;gap:15px}.cardtitle h2{font-size:18px;margin:0;font-weight:800}.tag{font-size:12px;color:var(--muted);white-space:nowrap}.tabs{display:grid;grid-template-columns:repeat(3,1fr);padding:7px 10px;background:#f5f8f5;gap:7px}.tabs button{padding:10px 6px;border:1px solid transparent;border-radius:7px;background:transparent;color:var(--muted);font-size:14px;font-weight:700;white-space:nowrap}.tabs button[aria-selected=true]{background:#fff;box-shadow:0 2px 6px #c4d3c74b;border-color:#d5e4dc;color:var(--tone)}.tabs button::before,.algo-dot{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:7px}.map-wrap{position:relative;overflow:hidden;background:#e9eee8;min-height:460px}.map-wrap svg#map{width:100%;display:block;aspect-ratio:1.24;min-height:460px;max-height:600px}.map-title{position:absolute;left:16px;top:13px;background:#ffffffec;border:1px solid #dbe8dd;border-radius:8px;padding:11px 13px;pointer-events:none}.map-title b{font-size:19px;font-variant-numeric:tabular-nums}.map-title span{display:block;color:var(--muted);font-size:11px;margin-top:3px}.map-help{position:absolute;right:12px;top:14px;display:flex;gap:5px;align-items:center}.map-help button{border:1px solid #d9e3da;background:#fff;border-radius:6px;padding:7px 9px;color:var(--tone);font-size:11px}.map-legend{position:absolute;left:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:5px 12px;max-width:85%;background:#ffffffeb;padding:8px 10px;border:1px solid #d9e3da;border-radius:7px;font-size:11px;color:#4e625d}.legend-key{display:inline-flex;gap:5px;align-items:center}.legend-key i{width:8px;height:8px;border-radius:50%;display:inline-block}.legend-key .line{width:15px;height:3px;border-radius:2px}.scale-note{position:absolute;right:10px;bottom:8px;color:#677a77;font-size:10px;background:#ffffffa6;padding:3px 5px;border-radius:4px;text-align:right}.live-metrics{display:grid;grid-template-columns:repeat(6,1fr);border-bottom:1px solid var(--line)}.live{padding:13px 6px;text-align:center;border-right:1px solid #e3ebe7}.live:last-child{border-right:0}.live b{display:block;font-size:24px;line-height:1.2;font-variant-numeric:tabular-nums}.live span{display:block;color:var(--muted);font-size:11px;margin-top:4px;white-space:nowrap}.controls{padding:16px 16px 13px}.control-row{display:flex;align-items:center;gap:12px}.primary{background:var(--green);color:white;border:0;border-radius:8px;font-weight:bold;padding:10px 13px;min-width:93px}.ghost{color:var(--tone);padding:10px 12px;border:1px solid var(--line);background:white;border-radius:8px}.speed{font-size:12px;color:var(--muted);white-space:nowrap;margin-left:auto}.speed select{border:1px solid var(--line);border-radius:6px;padding:8px 6px;background:#f9faf8;color:var(--tone)}.timeline{margin-top:13px;display:flex;gap:9px;align-items:center}.timeline input{width:100%;accent-color:var(--green);height:7px}.time-end{font-size:11px;font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}.compare{padding:16px 18px 12px}.caption{color:var(--muted);font-size:12px;margin:0 0 12px}.table-wrap{overflow-x:auto}.cmp-table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}.cmp-table th,.cmp-table td{text-align:right;padding:11px 6px;border-bottom:1px solid #e5ece7}.cmp-table th:first-child,.cmp-table td:first-child{text-align:left}.cmp-table thead th{font-size:12px;color:var(--muted);font-weight:700}.cmp-table th[data-policy]{border-top:3px solid var(--c);padding-top:9px}.cmp-table strong{color:var(--green)}.cmp-table tr.top td:not(:first-child){font-size:20px;font-weight:800}.cmp-table tr.top td:first-child{font-size:13px}.small-unit{font-size:11px;font-weight:400;color:var(--muted);margin-left:2px}.metric-title{font-size:13px;margin:18px 0 9px;color:var(--tone);font-weight:700;display:flex;justify-content:space-between}.metric-title small{font-size:11px;font-weight:400;color:var(--muted)}.bars{display:flex;flex-direction:column;gap:8px}.bar-line{display:grid;grid-template-columns:96px 1fr 63px;align-items:center;gap:9px;font-size:12px}.bar-line span:last-child{text-align:right;font-variant-numeric:tabular-nums;color:var(--tone);font-weight:700}.bar-track{height:13px;border-radius:4px;background:#edf1ed;overflow:hidden}.bar-fill{height:100%;border-radius:4px;background:var(--c);min-width:1px}.bar-fill .empty{height:100%;float:right;background:#ffffff80;border-left:1px solid #fff}.footnote{padding:13px 18px 16px;background:#f8faf8;border-top:1px solid var(--line);font-size:11px;line-height:1.65;color:#687d74}.footnote details summary{cursor:pointer;font-size:12px;font-weight:700;color:var(--green)}.footnote p{margin:7px 0 0}.cars{padding:12px 15px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;border-top:1px solid var(--line)}.car-chip{padding:7px 8px;border:1px solid #e3ebe6;border-radius:6px;font-size:11px;color:var(--muted);background:#f7f9f6;white-space:nowrap}.car-chip b{font-size:13px;color:var(--tone);margin-right:3px}.car-chip.on{background:#e1f1e8;color:var(--green)}.footer{margin-top:12px;display:flex;justify-content:space-between;column-gap:20px;row-gap:8px;flex-wrap:wrap;color:var(--muted);font-size:11px}.water{fill:#dbe8ed}.road{fill:none;stroke:#c2cbc2;stroke-width:.75;stroke-linecap:round;stroke-linejoin:round}.road.major{stroke:#a3b09e;stroke-width:1.6}.road.secondary{stroke:#b4bfb2;stroke-width:1.15}.route-line{fill:none;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}.stop-label{fill:#63716a;font-size:10.1px;paint-order:stroke;stroke:#f2f5f0;stroke-width:3px;stroke-linejoin:round}.stop-label.hot{font-weight:700;font-size:11.5px;fill:#435953}.car-label{font-size:9.5px;font-weight:800;fill:white;dominant-baseline:central;text-anchor:middle}.error{background:#fff3eb;padding:20px;color:#983819}
 @media(max-width:1000px){main{padding:16px}.layout{grid-template-columns:minmax(0,1fr)}.compare{padding:16px}.context{align-items:flex-start;flex-direction:column}.chips{justify-content:flex-start}.map-wrap svg#map{max-height:560px}.mast{align-items:flex-start}.cardtitle h2{font-size:17px}}@media(max-width:520px){main{padding:12px}.mast{padding-bottom:12px;gap:8px}.mark{display:none}h1{font-size:27px;letter-spacing:-1px}.eyebrow{font-size:10px;letter-spacing:1px}nav{flex-wrap:wrap;justify-content:flex-end}nav a{font-size:11px;padding:5px 7px}.context{padding:11px 0;gap:9px}.sub{font-size:12px}.chip{padding:5px 7px;font-size:10px}.chip b{font-size:14px}.layout{gap:12px}.cardtitle{padding:12px}.tag{font-size:10px}.tabs{padding:6px 5px;gap:2px}.tabs button{font-size:11px;padding:9px 3px}.tabs button::before{width:6px;height:6px;margin-right:3px}.map-wrap,.map-wrap svg#map{min-height:370px}.map-wrap svg#map{height:385px;aspect-ratio:auto}.map-title{left:8px;top:8px;padding:7px 8px}.map-title b{font-size:15px}.map-title span{font-size:9px}.scale-note{font-size:9px;bottom:4px}.map-legend{left:6px;bottom:24px;font-size:10px;gap:5px 9px;padding:5px 7px}.map-help{right:6px;top:8px}.map-help button{padding:6px 7px;font-size:10px}.live-metrics{grid-template-columns:repeat(3,1fr)}.live:nth-child(-n+3){border-bottom:1px solid #e3ebe7}.live:nth-child(3){border-right:0}.minor-label{display:none}.stop-label.hot{font-size:19px}.car-label{font-size:13px}.live b{font-size:20px}.live span{font-size:10px}.live{padding:10px 2px}.controls{padding:12px 10px}.control-row{gap:7px}.primary,.ghost{padding:9px 8px;min-width:74px}.speed{font-size:11px}.cars{grid-template-columns:repeat(3,minmax(0,1fr));padding:9px}.compare{padding:12px}.cmp-table{font-size:11px}.cmp-table th,.cmp-table td{padding:10px 3px}.cmp-table thead th{font-size:10px}.cmp-table tr.top td:not(:first-child){font-size:18px}.bar-line{grid-template-columns:84px 1fr 53px;gap:6px;font-size:11px}.footer{font-size:10px;line-height:1.5}}
-.map-wrap svg#map{touch-action:none}.map-help button{margin-left:2px}.layout{grid-template-columns:minmax(0,1.55fr) minmax(310px,1fr)}.map-wrap svg#map{max-height:none}.map-legend{background:#ffffffec}.road{stroke:#c7cfc8}.road.major{stroke:#9cae9e}.route-line{stroke-width:4.4}.car-chip{border-radius:3px}.map-wrap{min-height:460px}@media(max-width:1000px){.layout{grid-template-columns:1fr}}@media(max-width:520px){.map-wrap{min-height:370px}}</style></head>
+.map-wrap svg#map{touch-action:none}.map-help button{margin-left:2px}.layout{grid-template-columns:minmax(0,1.55fr) minmax(310px,1fr)}.map-wrap svg#map{max-height:none}.map-legend{background:#ffffffec}.road{stroke:#c7cfc8}.road.major{stroke:#9cae9e}.route-line{stroke-width:4.4}.car-chip{border-radius:3px}.map-wrap{min-height:460px}@media(max-width:1000px){.layout{grid-template-columns:1fr}}@media(max-width:520px){.map-wrap{min-height:370px}}.scenario-switch{display:flex;gap:4px;background:#e4ece7;padding:4px;border-radius:9px;flex-shrink:0}.scenario-switch button{border:0;border-radius:6px;padding:9px 12px;background:transparent;font-weight:700;color:#536e67}.scenario-switch button[aria-pressed="true"]{background:#fff;box-shadow:0 1px 4px #20413720;color:#166b60}.cars{grid-template-columns:repeat(5,minmax(0,1fr))}.car-chip{padding:6px 5px}.chip b{white-space:nowrap}.context{gap:10px}@media(max-width:580px){.cars{grid-template-columns:repeat(3,minmax(0,1fr))}.scenario-switch{width:100%}.scenario-switch button{flex:1}.chips{justify-content:flex-start}}</style></head>
 <body><main>
 <header class="mast"><div class="brand"><div class="mark"><svg viewBox="0 0 32 32" fill="none"><rect x="6" y="4" width="20" height="23" rx="5" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" d="M8 9h16v9H8zm2 18v3m12-3v3"/><circle cx="11" cy="22" r="1.6" fill="currentColor"/><circle cx="21" cy="22" r="1.6" fill="currentColor"/></svg></div><div><div class="eyebrow">珠海 · 香洲主城区 / 动态公交</div><h1>拼单调度效率仿真</h1></div></div><nav><a href="index.html">首页</a><a href="principle.html">原理演示 →</a></nav></header>
-<div class="context"><div class="chips"><span class="chip"><b>50</b>单</span><span class="chip"><b>6</b>辆车</span><span class="chip"><b>9</b>座/辆</span><span class="chip"><b>12</b>分钟最长候车</span><span class="chip"><b>60</b>分钟发单</span></div></div>
+<div class="context"><div class="scenario-switch" role="group" aria-label="仿真场景"><button id="normalScene" aria-pressed="true">社区接驳</button><button id="stressScene" aria-pressed="false">全域压力</button></div><div class="chips"><span class="chip"><b>50</b>单</span><span class="chip"><b id="fleetCount">10</b>辆车</span><span class="chip"><b>9</b>座/辆</span><span class="chip"><b>12</b>分钟最长候车</span><span class="chip"><b id="releaseMins">90</b>分钟发单</span><span class="chip">平均直达<b id="directKm">3.2</b>km</span></div></div>
 <div class="layout" id="app">
 <section class="card"><div class="cardtitle"><h2>运营过程回放</h2><span class="tag">模拟订单</span></div><div class="tabs" role="tablist" aria-label="切换调度算法"><button role="tab" data-p="0" style="--c:var(--nearest)" aria-selected="true">最近车辆</button><button role="tab" data-p="1" style="--c:var(--insert)" aria-selected="false">最小增量插入</button><button role="tab" data-p="2" style="--c:var(--graph)" aria-selected="false">图优化匹配</button></div>
 <div class="map-wrap"><svg id="map" viewBox="0 0 1000 710" role="img" aria-label="香洲主城区道路与车辆位置"></svg><div class="map-title"><b id="mapClock">08:00</b><span id="mapPolicy">最近车辆</span></div><div class="map-help"><button id="routeToggle" aria-pressed="true">规划线路：开</button><button id="zoomIn" aria-label="放大">＋</button><button id="zoomOut" aria-label="缩小">－</button><button id="zoomReset">全域</button></div><div class="map-legend"><span class="legend-key"><i style="background:#B46A14"></i>候车乘客</span><span class="legend-key"><i style="background:#6C7B87"></i>车辆接客</span><span class="legend-key"><i class="line" style="background:#345b65"></i>各车线路</span></div><div class="scale-note">© OpenStreetMap contributors</div></div>
 <div class="live-metrics"><div class="live"><b id="liveReleased">0</b><span>累计发单</span></div><div class="live"><b id="liveWaiting" style="color:#b16624">0</b><span>待接单</span></div><div class="live"><b id="liveAssigned" style="color:#477a9c">0</b><span>已接单/待客</span></div><div class="live"><b id="liveOnboard" style="color:#168475">0</b><span>载客订单</span></div><div class="live"><b id="liveDone">0</b><span>已完成</span></div><div class="live"><b id="liveRejected" style="color:#9c6657">0</b><span>超时未成单</span></div></div>
-<div class="cars" id="cars"></div><div class="controls"><div class="control-row"><button id="play" class="primary">▶ 播放</button><button id="reset" class="ghost">↺ 重置</button><button id="end" class="ghost">结果</button><div class="speed">速度 <select id="speed" aria-label="回放速度"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="5">5×</option><option value="10">10×</option></select></div></div><div class="timeline"><span class="time-end">08:00</span><input type="range" min="0" max="108" step=".05" value="0" id="timeline" aria-label="模拟时间"><span class="time-end">09:48</span></div></div></section>
+<div class="cars" id="cars"></div><div class="controls"><div class="control-row"><button id="play" class="primary">▶ 播放</button><button id="reset" class="ghost">↺ 重置</button><button id="end" class="ghost">结果</button><div class="speed">速度 <select id="speed" aria-label="回放速度"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="5">5×</option><option value="10">10×</option><option value="20">20×</option></select></div></div><div class="timeline"><span class="time-end">08:00</span><input type="range" min="0" max="138" step=".05" value="0" id="timeline" aria-label="模拟时间"><span class="time-end" id="timeEnd">10:18</span></div></div></section>
 <section class="card"><div class="cardtitle"><h2>三种算法 · 全程结果</h2></div><div class="compare"><div class="table-wrap"><table class="cmp-table"><thead><tr><th>评价指标</th><th data-policy style="--c:var(--nearest)">最近车辆</th><th data-policy style="--c:var(--insert)">最小增量</th><th data-policy style="--c:var(--graph)">图优化</th></tr></thead><tbody id="table"></tbody></table></div><div class="metric-title">车辆总行驶里程 <small>浅色段为空驶</small></div><div class="bars" id="kmBars"></div><div class="metric-title">每完成1人行驶里程 <small>公里/人，越少越好</small></div><div class="bars" id="paxBars"></div></div>
 </section></div>
 <footer class="footer"><span>香洲约巴 · 拼单调度</span><span><a href="https://www.openstreetmap.org/copyright" style="color:inherit">地图数据 © OpenStreetMap contributors（ODbL）</a></span></footer>
@@ -44,7 +44,7 @@ function normalizeMap(raw){
  return {points,routes,roads:raw.roads||raw.map||raw.features||[],roadTypes:raw.roadTypes||[],water:raw.water||[],source:raw.source||'OpenStreetMap / OSRM',sourceNote:raw.sourceNote||''};
 }
 function choose(weights,R){let x=R()*weights.reduce((a,b)=>a+b,0);for(let i=0;i<weights.length;i++){x-=weights[i];if(x<0)return i;}return weights.length-1}
-function buildWorkload(map,seed=CFG.seed){
+function buildWorkload(map,seed=CFG.seed,vehicles=CFG.vehicles){
  const R=rng(seed),n=map.points.length;
  const names=map.points.map(p=>p.name);
  const transit=names.map((x,i)=>/口岸|珠海站|广场|总站|车站|城轨|明珠|南坑/.test(x)?4:1.6);
@@ -64,13 +64,32 @@ function buildWorkload(map,seed=CFG.seed){
  // six starting depots spread deterministically, selected from publicly named landmarks.
  const start=[],targets=['拱北','前山','香洲','吉大','南屏','柠溪'];
  for(const x of targets){let i=map.points.findIndex((p,j)=>p.name.includes(x)&&!start.includes(j));if(i>=0)start.push(i);}
- while(start.length<CFG.vehicles){
+ while(start.length<vehicles){
   let i=map.points.map((p,j)=>({j,score:start.length?Math.min(...start.map(k=>map.routes[j][k].km)):hotspot[j]})).filter(x=>!start.includes(x.j)).sort((a,b)=>b.score-a.score||a.j-b.j)[0].j;start.push(i);
  }
  return {seed,orders,start};
 }
+function localWorkload(map,seed=CFG.seed,minutes=90,vehicles=10){
+ const base=buildWorkload(map,seed,vehicles);let state=(seed^0x4b18b71d)>>>0;const R=()=>{state=(Math.imul(state,1664525)+1013904223)>>>0;return state/4294967296};
+ const hubNames=['香洲总站','新香洲万家','前山','吉大','城轨珠海站','华发新城'];const hubs=hubNames.map(name=>map.points.findIndex(p=>p.name===name)); const weights=[10,7,8,9,12,9];
+ const choose=(ls,ws)=>{let x=R()*ws.reduce((a,b)=>a+b,0);for(let i=0;i<ls.length;i++){x-=ws[i];if(x<0)return ls[i]}return ls.at(-1)};
+ const idx=map.points.map((_,i)=>i);
+ const orders=base.orders.map(q=>{
+  const h=choose(hubs,weights), inbound=R()<.6, longer=R()<.2;
+  const near=idx.filter(i=>i!==h).map(i=>({i,r:inbound?map.routes[i][h]:map.routes[h][i]}));
+  let candidates=near.filter(o=>longer?o.r.km>3.8&&o.r.km<=6.5:o.r.km>=.65&&o.r.km<=3.8);
+  if(!candidates.length)candidates=near.filter(o=>o.r.km<=6.5&&o.r.km>=.65);if(!candidates.length)candidates=near.sort((a,b)=>a.r.km-b.r.km).slice(0,3);
+  const n=choose(candidates,candidates.map(o=>map.points[o.i].w/(1+o.r.km*.30))).i;
+  const origin=inbound?n:h,dest=inbound?h:n,r=map.routes[origin][dest];return {...q,time:q.time*minutes/60,o:origin,d:dest,directMin:r.min,directKm:r.km};
+ });
+ // Dispatch start: one vehicle at each service hub; any additional vehicles use existing dispersal.
+ let start=hubs.slice(0,vehicles);for(const i of base.start)if(start.length<vehicles&&!start.includes(i))start.push(i);
+ while(start.length<vehicles)start.push(hubs[(start.length-hubs.length)%hubs.length]);
+ return {...base,orders,start,releaseEnd:minutes,horizon:minutes+48};
+}
+
 function simulate(map,scenario,policy){
- const {routes}=map;
+ const {routes}=map, horizon=scenario.horizon??CFG.horizon;
  const orders=scenario.orders.map(o=>({...o,status:'unreleased',assignedAt:null,vid:null,pick:null,drop:null,latestPickup:o.time+CFG.maxWait,latestDrop:Infinity,shared:false}));
  const fleet=scenario.start.map((pos,id)=>({id,pos,queue:[],leg:null,ready:0,onboard:new Map(),km:0,emptyKm:0,legs:[],events:[],plans:[]}));
  const checks={capacity:0,pickup:0,detour:0,pickBeforeDrop:0,duplicates:0,commitment:0};
@@ -197,7 +216,7 @@ function simulate(map,scenario,policy){
   let best={score:0,cost:0,ls:[]};for(const s of states.values())if(s.score>best.score||(s.score===best.score&&s.cost<best.cost))best=s;
   for(const c of best.ls)commit(c.v,c,t);
  }
- for(let t=0;t<=CFG.horizon;t+=CFG.dispatch){
+ for(let t=0;t<=horizon;t+=CFG.dispatch){
   for(const v of fleet)advance(v,t);
   for(const o of orders){if(o.status==='unreleased'&&o.time<=t+1e-8)o.status='pending';if(o.status==='pending'&&o.latestPickup<t-1e-7){o.status='rejected';o.rejectedAt=t;}}
   const pending=orders.filter(o=>o.status==='pending');
@@ -205,7 +224,7 @@ function simulate(map,scenario,policy){
   for(const v of fleet){if(!v.leg&&v.queue.length){v.ready=Math.max(t,v.ready);kick(v,t);}v.plans.push({t,pos:v.pos,queue:v.queue.map(e=>({...e})),load:cap(v)});}
  }
  // All accepted orders must be complete by horizon; record noncompletion explicitly, never silently count accepted as served.
- for(const v of fleet)advance(v,CFG.horizon);
+ for(const v of fleet)advance(v,horizon);
  const served=orders.filter(o=>o.status==='done'),rejected=orders.filter(o=>o.status==='rejected'),pax=served.reduce((a,o)=>a+o.pax,0);
  const avg=(ls)=>ls.length?ls.reduce((a,b)=>a+b,0)/ls.length:0;
  const p90=ls=>ls.length?ls.slice().sort((a,b)=>a-b)[Math.ceil(ls.length*.9)-1]:0;
@@ -227,7 +246,7 @@ function replay(run,map,t){
  const counts={pending:0,assigned:0,onboard:0,done:0,rejected:0,unreleased:0};for(const s of orderStatus)counts[s]++;
  return {cars,counts,orderStatus};
 }
-const api={CFG,LABELS,normalizeMap,buildWorkload,simulate,replay};
+const api={CFG,LABELS,normalizeMap,buildWorkload,localWorkload,simulate,replay};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else global.BenchEngine=api;
 })(typeof window!=='undefined'?window:globalThis);
 
@@ -236,8 +255,10 @@ if(typeof module!=='undefined'&&module.exports)module.exports=api;else global.Be
 'use strict';
 const $=id=>document.getElementById(id),E=window.BenchEngine, raw=window.MAP_DATA;
 try{
-const map=E.normalizeMap(raw),scenario=E.buildWorkload(map),runs=[0,1,2].map(p=>E.simulate(map,scenario,p));
-const CAR_COLORS=["#1565C0", "#D45C00", "#008268", "#8E3CB1", "#C42D62", "#746000"];
+const map=E.normalizeMap(raw),scenarios={normal:E.localWorkload(map,E.CFG.seed,90,10),stress:{...E.buildWorkload(map),releaseEnd:60,horizon:108}};
+const scenarioRuns=Object.fromEntries(Object.entries(scenarios).map(([k,sc])=>[k,[0,1,2].map(p=>E.simulate(map,sc,p))]));
+let sceneKey='normal',scenario=scenarios.normal,runs=scenarioRuns.normal;
+const CAR_COLORS=["#1565C0", "#D45C00", "#008268", "#8E3CB1", "#C42D62", "#746000", "#1B9AAA", "#A63D2B", "#45546F", "#5D8D22"];
 const METRIC_COLORS=['#a76828','#24758e','#0c8874'];
 const labels=['最近车辆','最小增量','图优化'];
 const fmt=(n,d=1)=>Number(n).toFixed(d), pct=n=>Math.round(n*100)+'%';
@@ -256,7 +277,7 @@ const metricRows=[
  ['额外在车',m=>m.detour,x=>fmt(x)+'<span class="small-unit">分</span>',false,''],
  ['空驶里程比',m=>m.emptyRate,pct,false,'']
 ];
-$('table').innerHTML=metricRows.map(([name,access,format,higher,cl])=>{
+function renderSummary(){ $('table').innerHTML=metricRows.map(([name,access,format,higher,cl])=>{
  const vals=runs.map(r=>access(r.metrics)),best=bestIndices(vals,higher);
  return '<tr class="'+cl+'"><td>'+name+'</td>'+vals.map((v,i)=>'<td>'+(best[i]?'<strong>':'')+format(v)+(best[i]?'</strong>':'')+'</td>').join('')+'</tr>';
 }).join('');
@@ -265,7 +286,7 @@ function bars(id,value,unit,empty){
  $(id).innerHTML=runs.map((r,i)=>{const m=r.metrics,x=value(m);return '<div class="bar-line" style="--c:'+METRIC_COLORS[i]+'"><span><i class="algo-dot"></i>'+labels[i]+'</span><div class="bar-track"><div class="bar-fill" style="width:'+(x/max*100)+'%">'+(empty?'<div class="empty" style="width:'+m.emptyRate*100+'%"></div>':'')+'</div></div><span>'+fmt(x,unit==='km'?1:2)+'</span></div>';}).join('');
 }
 bars('kmBars',m=>m.km,'km',true);bars('paxBars',m=>m.kmPerPax,'pax',false);
-const inv=runs.map(r=>Object.values(r.checks).reduce((a,b)=>a+b,0));
+const inv=runs.map(r=>Object.values(r.checks).reduce((a,b)=>a+b,0));}
 const svg=$('map'),NS='http://www.w3.org/2000/svg',W=840,H=710;
 svg.setAttribute('viewBox','0 0 '+W+' '+H);
 let view={x:0,y:0,w:W,h:H},pan=null;const drawView=()=>svg.setAttribute('viewBox',[view.x,view.y,view.w,view.h].join(' '));
@@ -350,17 +371,18 @@ function render(){
 function setPlaying(p){playing=p;$('play').textContent=p?'Ⅱ 暂停':'▶ 播放';tick=null;if(p)requestAnimationFrame(loop);}
 function loop(ts){
  if(!playing)return;if(tick===null)tick=ts;
- let dt=(ts-tick)/1000;tick=ts;time=Math.min(E.CFG.horizon,time+dt*speed);if(ts-lastPaint>70||time>=E.CFG.horizon){render();lastPaint=ts;}
- if(time>=E.CFG.horizon){setPlaying(false);return;}requestAnimationFrame(loop);
+ let dt=(ts-tick)/1000;tick=ts;time=Math.min(scenario.horizon,time+dt*speed);if(ts-lastPaint>70||time>=scenario.horizon){render();lastPaint=ts;}
+ if(time>=scenario.horizon){setPlaying(false);return;}requestAnimationFrame(loop);
 }
 document.querySelectorAll('.tabs button').forEach(btn=>btn.addEventListener('click',()=>{selected=Number(btn.dataset.p);document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',String(b===btn)));render();}));
-$('play').addEventListener('click',()=>{if(!playing&&time>=E.CFG.horizon)time=0;setPlaying(!playing);render()});
+$('play').addEventListener('click',()=>{if(!playing&&time>=scenario.horizon)time=0;setPlaying(!playing);render()});
 $('reset').addEventListener('click',()=>{setPlaying(false);time=0;render()});
-$('end').addEventListener('click',()=>{setPlaying(false);time=E.CFG.horizon;render()});
+$('end').addEventListener('click',()=>{setPlaying(false);time=scenario.horizon;render()});
 $('timeline').addEventListener('input',e=>{setPlaying(false);time=Number(e.target.value);render()});
 $('speed').addEventListener('change',e=>{speed=Number(e.target.value)});
 $('routeToggle').addEventListener('click',()=>{showRoutes=!showRoutes;$('routeToggle').textContent=showRoutes?'规划线路：开':'规划线路：关';$('routeToggle').setAttribute('aria-pressed',String(showRoutes));render()});
-render();document.body.dataset.benchReady='true';
+function refreshScene(key){setPlaying(false);sceneKey=key;scenario=scenarios[key];runs=scenarioRuns[key];time=18;window.benchmark={map,scenario,runs,scenarios,scenarioRuns};$('fleetCount').textContent=scenario.start.length;$('releaseMins').textContent=scenario.releaseEnd;$('directKm').textContent=(scenario.orders.reduce((a,o)=>a+o.directKm,0)/scenario.orders.length).toFixed(1);$('timeline').max=scenario.horizon;$('timeEnd').textContent=clock(scenario.horizon);$('normalScene').setAttribute('aria-pressed',String(key==='normal'));$('stressScene').setAttribute('aria-pressed',String(key==='stress'));renderSummary();render();}
+ $('normalScene').onclick=()=>refreshScene('normal');$('stressScene').onclick=()=>refreshScene('stress');refreshScene('normal');document.body.dataset.benchReady='true';
 }catch(err){console.error(err);$('app').innerHTML='<div class="error">仿真数据无法加载：'+String(err.message||err)+'</div>';document.body.dataset.benchReady='false'}
 })();
 
